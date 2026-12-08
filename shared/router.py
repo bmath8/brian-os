@@ -100,7 +100,7 @@ def _escalate(prompt, prefer_gpt):
     Returns (model_label, output_or_None, note)."""
     mapping = {}
     safe = fc.redact_pii(fc.redact_secrets(prompt), mapping)
-    order = [("GPT-5.5 (Codex)", "CODEX_CLI_CMD"), ("Opus 4.8 (Claude Code)", "CLAUDE_CLI_CMD")]
+    order = [("Codex CLI", "CODEX_CLI_CMD"), ("Claude Code CLI", "CLAUDE_CLI_CMD")]
     if not prefer_gpt:
         order.reverse()
     for label, env in order:
